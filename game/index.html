@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rempah &amp; Riak — Spice Port Card Duel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%93%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="sea" aria-hidden="true"><div class="moon"></div><div class="waves w1"></div><div class="waves w2"></div><div class="waves w3"></div></div>
+
+<main id="app">
+  <!-- ======= TITLE ======= -->
+  <section id="screen-title" class="screen">
+    <div class="title-card">
+      <div class="title-kicker">⚓ A SPICE-PORT CARD DUEL ⚓</div>
+      <h1>REMPAH <span>&amp;</span> RIAK</h1>
+      <p class="title-sub">Sail three harbors. Outbid rival captains with clove, nutmeg,<br>
+      pepper and cinnamon — and keep your hull afloat.</p>
+      <div class="suit-row" id="title-suits"></div>
+      <div class="title-buttons">
+        <button id="btn-start" class="btn btn-gold">▶ &nbsp;Set Sail — Harbor 1</button>
+        <button id="btn-how" class="btn btn-ghost">How to Play</button>
+      </div>
+      <div class="difficulty" role="group" aria-label="Difficulty">
+        <span>Sea:</span>
+        <button data-diff="calm" class="diff">Calm</button>
+        <button data-diff="trade" class="diff on">Trade Winds</button>
+        <button data-diff="storm" class="diff">Storm</button>
+      </div>
+      <p class="title-foot">Mouse or keyboard · 1–7 pick a card · A/S/D choose a dock · Space ends turn · M sound</p>
+    </div>
+  </section>
+
+  <!-- ======= HOW TO PLAY ======= -->
+  <section id="screen-how" class="screen hidden">
+    <div class="panel how-panel">
+      <h2>How to Play</h2>
+      <div class="how-grid">
+        <div><h3>🃏 Your hand</h3><p>Each turn the wind refills (3 → 6). Click a card, then click one of your three docks to play it. The blue gem is its wind cost; ⚔ is power, ♥ is health.</p></div>
+        <div><h3>⚔ The clash</h3><p>Press <b>End Turn</b>: the rival captain plays, then every dock clashes left to right. A card strikes the card opposite it — or the enemy hull if that dock is empty.</p></div>
+        <div><h3>🌶 Four spices, four tricks</h3><p><b class="s-clove">Clove</b> hits harder from an empty-facing dock. <b class="s-nutmeg">Nutmeg</b> repairs your hull. <b class="s-pepper">Pepper</b> burns on arrival. <b class="s-cinnamon">Cinnamon</b> earns coins and shields.</p></div>
+        <div><h3>🏆 Three harbors</h3><p>Sink the rival's hull to clear a harbor, draft one reward card into your deck, and sail on. Clear all three to win the Spice Route. If your hull reaches 0, the sea keeps your cargo.</p></div>
+      </div>
+      <button id="btn-how-back" class="btn btn-gold">Back</button>
+    </div>
+  </section>
+
+  <!-- ======= TABLE ======= -->
+  <section id="screen-table" class="screen hidden">
+    <header id="hud">
+      <div class="captain rival">
+        <div class="portrait" id="rival-portrait">🧕</div>
+        <div class="captain-info">
+          <div class="captain-name" id="rival-name">Captain Laras</div>
+          <div class="hullbar"><div id="rival-hull-fill"></div><span id="rival-hull-text">24 / 24</span></div>
+        </div>
+        <div class="hud-stat" title="Rival wind">💨 <b id="rival-wind">3</b></div>
+        <div class="hud-stat" title="Rival cards in hand">🂠 <b id="rival-hand-count">5</b></div>
+      </div>
+      <div class="hud-center">
+        <div id="harbor-label">Harbor 1 · Teluk Cengkeh</div>
+        <div id="turn-label">Turn 1 — your move</div>
+        <div id="harbor-pips"><span class="pip on"></span><span class="pip"></span><span class="pip"></span></div>
+      </div>
+      <div class="captain you">
+        <div class="hud-stat" title="Coins earned">🪙 <b id="coins">0</b></div>
+        <div class="hud-stat" title="Cards left in deck">🂡 <b id="deck-count">27</b></div>
+        <div class="captain-info">
+          <div class="captain-name">You, Captain</div>
+          <div class="hullbar you-bar"><div id="you-hull-fill"></div><span id="you-hull-text">24 / 24</span></div>
+        </div>
+        <div class="portrait you-portrait">🧔</div>
+      </div>
+    </header>
+
+    <div id="rival-hand" aria-label="Rival hand"></div>
+
+    <div id="board">
+      <div class="lane-row rival-row" id="rival-lanes"></div>
+      <div id="clash-line"><span id="banner"></span></div>
+      <div class="lane-row you-row" id="you-lanes"></div>
+    </div>
+
+    <div id="controls">
+      <div id="wind-pips" title="Your wind"></div>
+      <div id="hint">Pick a card from your hand.</div>
+      <button id="btn-end" class="btn btn-gold">End Turn ⏭</button>
+      <button id="btn-sound" class="btn btn-ghost small" title="Sound (M)">🔊</button>
+      <button id="btn-quit" class="btn btn-ghost small" title="Abandon voyage">✕</button>
+    </div>
+
+    <div id="hand" aria-label="Your hand"></div>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <!-- ======= DRAFT ======= -->
+  <section id="screen-draft" class="screen hidden">
+    <div class="panel draft-panel">
+      <h2 id="draft-title">Harbor cleared!</h2>
+      <p id="draft-sub">The harbormaster offers one crate for your deck. Choose wisely, Captain.</p>
+      <div id="draft-cards"></div>
+      <p class="draft-foot">Your hull is repaired +6 · the next rival is stronger</p>
+    </div>
+  </section>
+
+  <!-- ======= END ======= -->
+  <section id="screen-end" class="screen hidden">
+    <div class="panel end-panel">
+      <div id="end-emoji">🏆</div>
+      <h2 id="end-title">The Spice Route is yours!</h2>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <div class="title-buttons">
+        <button id="btn-again" class="btn btn-gold">▶ &nbsp;Sail Again</button>
+        <button id="btn-menu" class="btn btn-ghost">Title Screen</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
